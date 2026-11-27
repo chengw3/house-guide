@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8">
+<!-- Browser self-test. Run via tests/run_browser_tests.sh (needs the editor server + Google Chrome).
+     The editor test edits content.json and restores it at the end. --><iframe id="f" style="width:375px;height:1200px"></iframe>
+<script type="module">
+const R = {}; const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const f = document.getElementById('f');
+const load = async (hash) => { f.src = '/site/?t=' + Date.now() + hash; await new Promise(r => f.onload = r); await sleep(700); return f.contentWindow; };
+const type = (w, input, text) => { input.focus(); input.value = text; input.dispatchEvent(new w.Event('input', { bubbles: true })); };
+const enter = (w, input) => input.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) && input.form.requestSubmit();
+try {
+  let w = await load('#/'); let d = w.document; let q = d.querySelector('.search-input');
+  type(w, q, 'colendar'); await sleep(100);
+  R.liveSuggest = d.querySelectorAll('[role=option]').length > 0 && d.querySelector('[role=option] .s-title').textContent.includes('Colander') ? 'PASS' : 'FAIL ' + d.querySelector('.suggestions').textContent.slice(0, 80);
+  R.ariaExpanded = q.getAttribute('aria-expanded') === 'true' ? 'PASS' : 'FAIL';
+  enter(w, q); await sleep(300);
+  R.enterTopHit = w.location.hash === '#/item/colander' ? 'PASS' : 'FAIL ' + w.location.hash;
+  R.itemPage = d.querySelector('h1')?.textContent === 'Colander' && d.querySelectorAll('.shot').length === 2 ? 'PASS' : 'FAIL';
+  R.focusH1 = d.activeElement?.tagName === 'H1' ? 'PASS' : 'FAIL ' + d.activeElement?.tagName;
+  // compact search on inner page, Chinese, click a suggestion
+  q = d.querySelector('.search-input'); type(w, q, '垃圾'); await sleep(100);
+  const opt = d.querySelector('[role=option]'); R.chineseSuggest = opt?.textContent.includes('Take out the trash') ? 'PASS' : 'FAIL ' + opt?.textContent;
+  opt.click(); await sleep(300);
+  R.clickOption = w.location.hash === '#/how-to/take-out-the-trash' ? 'PASS' : 'FAIL ' + w.location.hash;
+  // arrow keys
+  q = d.querySelector('.search-input'); type(w, q, 'drawer'); await sleep(100);
+  q.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+  q.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+  const act = q.getAttribute('aria-activedescendant'); const second = d.querySelectorAll('[role=option]')[1];
+  R.arrowKeys = act && second && act === second.id ? 'PASS' : 'FAIL ' + act;
+  // IME composing Enter must NOT navigate
+  const before = w.location.hash;
+  q.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true })); await sleep(200);
+  R.imeEnterIgnored = w.location.hash === before ? 'PASS' : 'FAIL';
+  // no results -> results page
+  type(w, q, 'zzzqqq'); enter(w, q); await sleep(300);
+  R.noResultsPage = w.location.hash.startsWith('#/search?q=zzzqqq') && d.querySelector('h1').textContent.includes('zzzqqq') ? 'PASS' : 'FAIL ' + w.location.hash;
+  // unknown id -> friendly page
+  w = await load('#/item/mixing-bowls'); d = w.document;
+  R.notFoundFallback = d.querySelector('h1').textContent.includes('moved') && d.body.textContent.includes('Mixing Bowl') ? 'PASS' : 'FAIL';
+  // broken content -> cached copy: simulate by pre-seeded cache + failing fetch is hard; check cache was written
+  R.lastGoodCached = w.localStorage.getItem('house-guide:last-good')?.length > 1000 ? 'PASS' : 'FAIL';
+  // other routes render without errors
+  for (const r of ['#/how-to', '#/things-to-do', '#/things-to-do/coffee', '#/area/kitchen', '#/spot/sink-drawer-lower', '#/how-to/use-the-tv']) {
+    w = await load(r); R['route ' + r] = w.document.querySelector('h1') ? 'PASS' : 'FAIL';
+  }
+} catch (e) { R.exception = String(e && e.stack || e); }
+await fetch('/__result/' + encodeURIComponent(JSON.stringify(R)));
+</script>

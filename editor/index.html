@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>House Guide Editor</title>
+  <link rel="icon" href="/site/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/site/app/style.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="editor">
+  <header class="ed-bar">
+    <img src="/site/img/logo.svg" alt="" width="36" height="36">
+    <strong class="ed-title">House Guide Editor</strong>
+    <span id="save-state" class="pill" role="status">Loading…</span>
+    <span class="grow"></span>
+    <button id="btn-undo" type="button" class="ed-btn" title="Undo (⌘Z)">↶ Undo</button>
+    <button id="btn-import" type="button" class="ed-btn">Paste a list</button>
+    <button id="btn-check" type="button" class="ed-btn">Check</button>
+    <button id="btn-guest" type="button" class="ed-btn">Open guest site ↗</button>
+    <button id="btn-publish" type="button" class="ed-btn ed-primary">Publish…</button>
+  </header>
+  <div class="ed-main">
+    <nav id="tree" class="ed-tree" aria-label="Content"></nav>
+    <main id="panel" class="ed-panel" tabindex="-1"></main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,729 @@
+{
+  "schemaVersion": 1,
+  "house": {
+    "name": "Tatami House",
+    "zh": "榻榻米之家",
+    "blueprint": {
+      "src": "content/images/sample-floorplan.svg",
+      "w": 1200,
+      "h": 800
+    },
+    "frontDoor": {
+      "x": 12.5,
+      "y": 97.5
+    },
+    "contact": {
+      "label": "Text the host",
+      "phone": ""
+    },
+    "wifi": {
+      "ssid": "",
+      "password": ""
+    }
+  },
+  "areas": [
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "zh": "廚房",
+      "keywords": [
+        "cooking",
+        "厨房",
+        "煮飯"
+      ],
+      "highlight": {
+        "shape": "rect",
+        "x": 51.7,
+        "y": 2.5,
+        "w": 46.7,
+        "h": 45
+      }
+    }
+  ],
+  "spots": [
+    {
+      "id": "sink-drawer-upper",
+      "areaId": "kitchen",
+      "name": "Sink Drawer (Upper)",
+      "zh": "水槽上層抽屜",
+      "keywords": [
+        "top drawer",
+        "upper drawer",
+        "抽屜",
+        "水槽上层抽屉"
+      ],
+      "where": "Top drawer, directly under the kitchen sink.",
+      "whereZh": "廚房水槽正下方的上層抽屜。",
+      "photos": [
+        {
+          "id": "main",
+          "src": "content/images/sample-sink-drawer-upper.svg",
+          "w": 1600,
+          "h": 1200
+        }
+      ],
+      "planHighlight": {
+        "shape": "dot",
+        "x": 76.7,
+        "y": 11
+      }
+    },
+    {
+      "id": "sink-drawer-lower",
+      "areaId": "kitchen",
+      "name": "Sink Drawer (Lower)",
+      "zh": "水槽下層抽屜",
+      "keywords": [
+        "bottom drawer",
+        "lower drawer",
+        "under the sink",
+        "抽屜",
+        "水槽下层抽屉"
+      ],
+      "where": "Bottom drawer, under the kitchen sink.",
+      "whereZh": "廚房水槽下方的下層抽屜。",
+      "photos": [
+        {
+          "id": "main",
+          "src": "content/images/sample-sink-drawer-lower.svg",
+          "w": 1600,
+          "h": 1200
+        }
+      ],
+      "planHighlight": {
+        "shape": "dot",
+        "x": 76.7,
+        "y": 11
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "colander",
+      "name": "Colander",
+      "zh": "濾盆",
+      "keywords": [
+        "drainer",
+        "pasta drainer",
+        "rinse vegetables",
+        "瀝水籃",
+        "洗菜籃",
+        "滤盆",
+        "沥水篮"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-upper",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 11.2,
+            "y": 20.8,
+            "w": 25,
+            "h": 33.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixing-bowl",
+      "name": "Mixing Bowl",
+      "zh": "攪拌碗",
+      "keywords": [
+        "bowl",
+        "salad bowl",
+        "big bowl",
+        "baking",
+        "調理碗",
+        "大碗",
+        "搅拌碗",
+        "调理碗"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-upper",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 42.5,
+            "y": 20.8,
+            "w": 21.2,
+            "h": 28.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "microwave-cover",
+      "name": "Microwave Cover",
+      "zh": "微波爐蓋",
+      "keywords": [
+        "microwave lid",
+        "splatter cover",
+        "微波爐防濺蓋",
+        "微波炉盖"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-upper",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 64.4,
+            "y": 25,
+            "w": 25,
+            "h": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "strainer",
+      "name": "Strainer",
+      "zh": "濾網",
+      "keywords": [
+        "sieve",
+        "mesh strainer",
+        "sifter",
+        "篩網",
+        "滤网",
+        "筛网"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-upper",
+          "photoId": "main",
+          "highlight": {
+            "shape": "dot",
+            "x": 43.8,
+            "y": 72.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-purpose-cleaner-spray",
+      "name": "All-purpose Cleaner Spray",
+      "zh": "多用途清潔噴霧",
+      "keywords": [
+        "cleaner",
+        "cleaning spray",
+        "surface spray",
+        "清潔劑",
+        "多用途清洁喷雾",
+        "清洁剂"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 11.4,
+            "y": 17.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "alcohol-spray",
+      "name": "Alcohol Spray",
+      "zh": "酒精噴霧",
+      "keywords": [
+        "sanitizer",
+        "sanitiser",
+        "disinfectant",
+        "消毒",
+        "酒精喷雾"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 31.7,
+            "y": 17.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "baking-tin",
+      "name": "Baking Tin",
+      "zh": "烤模",
+      "keywords": [
+        "baking pan",
+        "cake tin",
+        "baking tray",
+        "烤盤",
+        "蛋糕模",
+        "烤盘"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 52,
+            "y": 17.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "portable-gas-stove",
+      "name": "Portable Gas Stove",
+      "zh": "卡式爐",
+      "keywords": [
+        "camping stove",
+        "hot pot burner",
+        "butane stove",
+        "卡式瓦斯爐",
+        "火鍋爐",
+        "卡式炉",
+        "火锅炉"
+      ],
+      "note": "Gas canisters are in the same drawer.",
+      "noteZh": "瓦斯罐放在同一個抽屜裡。",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 72.3,
+            "y": 17.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "gas-canister",
+      "name": "Gas Canister",
+      "zh": "瓦斯罐",
+      "keywords": [
+        "butane",
+        "gas can",
+        "cassette gas",
+        "卡式瓦斯",
+        "煤气罐",
+        "丁烷"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 11.4,
+            "y": 42.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "food-processor",
+      "name": "Food Processor",
+      "zh": "食物調理機",
+      "keywords": [
+        "blender",
+        "chopper",
+        "調理機",
+        "料理機",
+        "食物处理器",
+        "料理机"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 31.7,
+            "y": 42.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "egg-beater",
+      "name": "Egg Beater",
+      "zh": "打蛋器",
+      "keywords": [
+        "whisk",
+        "hand mixer",
+        "攪拌器",
+        "搅拌器"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 52,
+            "y": 42.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "alcohol-refill",
+      "name": "Alcohol Refill",
+      "zh": "酒精補充瓶",
+      "keywords": [
+        "alcohol bottle",
+        "sanitizer refill",
+        "補充液",
+        "酒精补充瓶"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 72.3,
+            "y": 42.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand-soap-refill",
+      "name": "Hand Soap Refill",
+      "zh": "洗手乳補充包",
+      "keywords": [
+        "hand wash",
+        "soap",
+        "洗手液",
+        "洗手乳补充包",
+        "洗手液补充装"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 11.4,
+            "y": 67.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "dish-wash-refill",
+      "name": "Dish Wash Refill",
+      "zh": "洗碗精補充包",
+      "keywords": [
+        "dish soap",
+        "washing-up liquid",
+        "dishwashing liquid",
+        "洗碗精",
+        "洗洁精",
+        "洗碗精补充包"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 31.7,
+            "y": 67.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "sink-strainer",
+      "name": "Sink Strainer (consumable)",
+      "zh": "水槽濾網（耗材）",
+      "keywords": [
+        "sink net",
+        "drain net",
+        "mesh bag",
+        "濾網袋",
+        "水槽滤网",
+        "排水口网"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 52,
+            "y": 67.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "descaler",
+      "name": "Descaler",
+      "zh": "除垢劑",
+      "keywords": [
+        "de scaler",
+        "de-scaler",
+        "citric acid",
+        "kettle cleaner",
+        "檸檬酸",
+        "除垢剂",
+        "柠檬酸"
+      ],
+      "note": "",
+      "noteZh": "",
+      "places": [
+        {
+          "spotId": "sink-drawer-lower",
+          "photoId": "main",
+          "highlight": {
+            "shape": "rect",
+            "x": 72.3,
+            "y": 67.5,
+            "w": 16.2,
+            "h": 20
+          }
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "take-out-the-trash",
+      "title": "Take out the trash",
+      "zh": "倒垃圾",
+      "keywords": [
+        "trash",
+        "garbage",
+        "rubbish",
+        "bin",
+        "recycling",
+        "垃圾",
+        "回收",
+        "资源回收"
+      ],
+      "intro": "Sample guide - replace these steps in the editor.",
+      "introZh": "",
+      "needs": [],
+      "steps": [
+        {
+          "text": "Sample step: where the trash bags are.",
+          "textZh": "",
+          "photo": null,
+          "highlight": null
+        },
+        {
+          "text": "Sample step: which bin is for what.",
+          "textZh": "",
+          "photo": null,
+          "highlight": null
+        },
+        {
+          "text": "Sample step: when and where to put bags out.",
+          "textZh": "",
+          "photo": null,
+          "highlight": null
+        }
+      ]
+    },
+    {
+      "id": "use-the-tv",
+      "title": "Use the TV",
+      "zh": "使用電視",
+      "keywords": [
+        "tv",
+        "television",
+        "remote",
+        "netflix",
+        "youtube",
+        "電視",
+        "遙控器",
+        "电视",
+        "遥控器"
+      ],
+      "intro": "Sample guide - replace these steps in the editor.",
+      "introZh": "",
+      "needs": [],
+      "steps": [
+        {
+          "text": "Sample step: turn on the TV.",
+          "textZh": "",
+          "photo": null,
+          "highlight": null
+        },
+        {
+          "text": "Sample step: switch to Netflix / YouTube.",
+          "textZh": "",
+          "photo": null,
+          "highlight": null
+        }
+      ]
+    },
+    {
+      "id": "make-coffee",
+      "title": "Make coffee",
+      "zh": "煮咖啡",
+      "keywords": [
+        "coffee",
+        "espresso",
+        "coffee machine",
+        "beans",
+        "咖啡",
+        "咖啡機",
+        "咖啡机"
+      ],
+      "intro": "Sample guide - replace these steps in the editor.",
+      "introZh": "",
+      "needs": [],
+      "steps": [
+        {
+          "text": "Sample step: fill the water tank.",
+          "textZh": "",
+          "photo": null,
+          "highlight": null
+        },
+        {
+          "text": "Sample step: add coffee and press start.",
+          "textZh": "",
+          "photo": null,
+          "highlight": null
+        }
+      ]
+    }
+  ],
+  "todo": [
+    {
+      "id": "chill",
+      "title": "You want to CHILL",
+      "zh": "想放鬆一下",
+      "keywords": [
+        "relax",
+        "rest",
+        "park",
+        "walk",
+        "放鬆",
+        "放松",
+        "公園"
+      ],
+      "body": "Coming soon - ask the host for their favourite spots.",
+      "bodyZh": "即將推出，歡迎詢問房東推薦。",
+      "places": []
+    },
+    {
+      "id": "coffee",
+      "title": "You want COFFEE",
+      "zh": "想喝咖啡",
+      "keywords": [
+        "cafe",
+        "café",
+        "coffee shop",
+        "咖啡廳",
+        "咖啡店",
+        "咖啡厅"
+      ],
+      "body": "Coming soon - ask the host for their favourite cafés.",
+      "bodyZh": "即將推出，歡迎詢問房東推薦。",
+      "places": []
+    },
+    {
+      "id": "shop",
+      "title": "You want to SHOP",
+      "zh": "想去購物",
+      "keywords": [
+        "shopping",
+        "store",
+        "supermarket",
+        "grocery",
+        "購物",
+        "超市",
+        "购物"
+      ],
+      "body": "Coming soon - ask the host where to shop nearby.",
+      "bodyZh": "即將推出，歡迎詢問房東推薦。",
+      "places": []
+    }
+  ],
+  "synonyms": [
+    [
+      "trash",
+      "garbage",
+      "rubbish",
+      "waste",
+      "垃圾"
+    ],
+    [
+      "tv",
+      "television",
+      "telly",
+      "電視",
+      "电视"
+    ],
+    [
+      "wifi",
+      "wi fi",
+      "internet",
+      "網路",
+      "网络"
+    ],
+    [
+      "soap",
+      "detergent",
+      "清潔劑"
+    ]
+  ]
+}

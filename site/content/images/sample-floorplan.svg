@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" shape-rendering="crispEdges">
+<rect width="1200" height="800" fill="#F7EED8"/>
+<rect x="20" y="20" width="580" height="520" fill="#E9DDBF" stroke="#2B1D14" stroke-width="12"/>
+<text x="310.0" y="280.0" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Living Room</text>
+<rect x="620" y="20" width="560" height="360" fill="#F3E3C3" stroke="#2B1D14" stroke-width="12"/>
+<text x="900.0" y="200.0" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Kitchen</text>
+<rect x="20" y="560" width="260" height="220" fill="#DCCFB0" stroke="#2B1D14" stroke-width="12"/>
+<text x="150.0" y="670.0" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Entrance</text>
+<rect x="620" y="400" width="230" height="380" fill="#D9E6E8" stroke="#2B1D14" stroke-width="12"/>
+<text x="735.0" y="590.0" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Bathroom</text>
+<rect x="870" y="400" width="310" height="380" fill="#E7D9C9" stroke="#2B1D14" stroke-width="12"/>
+<text x="1025.0" y="590.0" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Bedroom</text>
+<rect x="640" y="40" width="520" height="70" fill="#C99A62" stroke="#2B1D14" stroke-width="6"/>
+<rect x="860" y="52" width="120" height="46" fill="#BFD3D6" stroke="#2B1D14" stroke-width="6"/>
+<text x="920" y="140" font-family="monospace" font-size="24" fill="#2B1D14" text-anchor="middle">sink</text>
+<rect x="80" y="772" width="140" height="16" fill="#FFD23F" stroke="#2B1D14" stroke-width="4"/>
+<text x="600" y="792" font-family="monospace" font-size="18" fill="#2B1D14" text-anchor="middle">SAMPLE FLOOR PLAN - replace it in the editor</text>
+</svg>

@@ -1,0 +1,4 @@
+.DS_Store
+tools/.backups/
+__pycache__/
+*.pyc

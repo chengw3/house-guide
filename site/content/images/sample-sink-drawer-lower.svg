@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<rect width="1600" height="1200" fill="#8A5A34"/>
+<rect x="80" y="120" width="1440" height="1000" fill="#C99A62" stroke="#2B1D14" stroke-width="16"/>
+<text x="800" y="80" font-family="monospace" font-size="44" font-weight="bold" fill="#F7EED8" text-anchor="middle">Sink Drawer (Lower) - SAMPLE PHOTO</text>
+<rect x="202.5" y="210.0" width="220" height="190" fill="#7FB3D5" stroke="#2B1D14" stroke-width="8"/>
+<text x="312.5" y="300.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">All-purpose Cleaner</text>
+<text x="312.5" y="335.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Spray</text>
+<rect x="527.5" y="210.0" width="220" height="190" fill="#F5F5F5" stroke="#2B1D14" stroke-width="8"/>
+<text x="637.5" y="300.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Alcohol Spray</text>
+<rect x="852.5" y="210.0" width="220" height="190" fill="#9E9E9E" stroke="#2B1D14" stroke-width="8"/>
+<text x="962.5" y="300.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Baking Tin</text>
+<rect x="1177.5" y="210.0" width="220" height="190" fill="#E57373" stroke="#2B1D14" stroke-width="8"/>
+<text x="1287.5" y="300.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Portable Gas</text>
+<text x="1287.5" y="335.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Stove</text>
+<rect x="202.5" y="510.0" width="220" height="190" fill="#FFB74D" stroke="#2B1D14" stroke-width="8"/>
+<text x="312.5" y="600.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Gas Canister</text>
+<rect x="527.5" y="510.0" width="220" height="190" fill="#B0BEC5" stroke="#2B1D14" stroke-width="8"/>
+<text x="637.5" y="600.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Food Processor</text>
+<rect x="852.5" y="510.0" width="220" height="190" fill="#CFD8DC" stroke="#2B1D14" stroke-width="8"/>
+<text x="962.5" y="600.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Egg Beater</text>
+<rect x="1177.5" y="510.0" width="220" height="190" fill="#E0F2F1" stroke="#2B1D14" stroke-width="8"/>
+<text x="1287.5" y="600.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Alcohol Refill</text>
+<rect x="202.5" y="810.0" width="220" height="190" fill="#F8BBD0" stroke="#2B1D14" stroke-width="8"/>
+<text x="312.5" y="900.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Hand Soap</text>
+<text x="312.5" y="935.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Refill</text>
+<rect x="527.5" y="810.0" width="220" height="190" fill="#C5E1A5" stroke="#2B1D14" stroke-width="8"/>
+<text x="637.5" y="900.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Dish Wash</text>
+<text x="637.5" y="935.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Refill</text>
+<rect x="852.5" y="810.0" width="220" height="190" fill="#FFFFFF" stroke="#2B1D14" stroke-width="8"/>
+<text x="962.5" y="900.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Sink Strainer</text>
+<rect x="1177.5" y="810.0" width="220" height="190" fill="#FFF59D" stroke="#2B1D14" stroke-width="8"/>
+<text x="1287.5" y="900.0" font-family="monospace" font-size="26" font-weight="bold" fill="#2B1D14" text-anchor="middle">Descaler</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<rect width="1600" height="1200" fill="#8A5A34"/>
+<rect x="80" y="120" width="1440" height="1000" fill="#C99A62" stroke="#2B1D14" stroke-width="16"/>
+<text x="800" y="80" font-family="monospace" font-size="44" font-weight="bold" fill="#F7EED8" text-anchor="middle">Sink Drawer (Upper) - SAMPLE PHOTO</text>
+<circle cx="380" cy="450" r="200" fill="#D8D8D8" stroke="#2B1D14" stroke-width="10"/>
+<circle cx="290" cy="360" r="14" fill="#8C8C8C"/>
+<circle cx="290" cy="450" r="14" fill="#8C8C8C"/>
+<circle cx="290" cy="540" r="14" fill="#8C8C8C"/>
+<circle cx="380" cy="360" r="14" fill="#8C8C8C"/>
+<circle cx="380" cy="450" r="14" fill="#8C8C8C"/>
+<circle cx="380" cy="540" r="14" fill="#8C8C8C"/>
+<circle cx="470" cy="360" r="14" fill="#8C8C8C"/>
+<circle cx="470" cy="450" r="14" fill="#8C8C8C"/>
+<circle cx="470" cy="540" r="14" fill="#8C8C8C"/>
+<text x="380" y="700" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Colander</text>
+<circle cx="850" cy="420" r="170" fill="#F2F2EE" stroke="#2B1D14" stroke-width="10"/>
+<circle cx="850" cy="420" r="110" fill="#E1E1DA" stroke="#2B1D14" stroke-width="4"/>
+<text x="850" y="640" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Mixing Bowl</text>
+<ellipse cx="1230" cy="450" rx="200" ry="150" fill="#E8F1F4" stroke="#2B1D14" stroke-width="10"/>
+<text x="1230" y="650" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Microwave Cover</text>
+<rect x="800" y="855" width="210" height="30" fill="#6B6B6B" stroke="#2B1D14" stroke-width="6"/>
+<circle cx="700" cy="870" r="110" fill="#BDBDBD" stroke="#2B1D14" stroke-width="10"/>
+<text x="700" y="1040" font-family="monospace" font-size="34" font-weight="bold" fill="#2B1D14" text-anchor="middle">Strainer</text>
+</svg>

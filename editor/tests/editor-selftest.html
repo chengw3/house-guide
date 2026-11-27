@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8">
+<!-- Browser self-test. Run via tests/run_browser_tests.sh (needs the editor server + Google Chrome).
+     The editor test edits content.json and restores it at the end. --><body><pre id="out">running</pre>
+<iframe id="f" style="width:1300px;height:1400px"></iframe>
+<script type="module">
+const out = document.getElementById('out'); const R = {};
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const step = (n) => fetch('/__step/' + n).catch(()=>{});
+const H = { 'X-House-Editor': '1', 'Content-Type': 'application/json' };
+const get = async () => (await (await fetch('/api/content')).json()).content;
+const original = await get();
+const f = document.getElementById('f');
+const load = async (hash) => { f.src = '/editor/?t=' + Date.now() + hash; await new Promise(r => f.onload = r); await sleep(800); return f.contentWindow; };
+try {
+  // 1. draw a highlight on Colander
+  let w = await load('#item:colander'); let d = w.document;
+  const stage = d.querySelector('.he-stage'); const r = stage.getBoundingClientRect();
+  const ev = (t, x, y) => stage.dispatchEvent(new w.PointerEvent(t, { bubbles: true, clientX: r.left + r.width * x, clientY: r.top + r.height * y, pointerId: 1, button: 0, isPrimary: true }));
+  ev('pointerdown', .60, .60); ev('pointermove', .70, .75); ev('pointermove', .80, .90); ev('pointerup', .80, .90);
+  await sleep(1800);
+  let c = await get(); const hl = c.items.find(i => i.id === 'colander').places[0].highlight;
+  R.drawHighlight = hl && Math.abs(hl.x - 60) < 1 && Math.abs(hl.w - 20) < 1 && Math.abs(hl.h - 30) < 1 ? 'PASS' : 'FAIL ' + JSON.stringify(hl);
+  await step('2');
+  // 2. undo restores it
+  d.getElementById('btn-undo').click(); await sleep(1800);
+  c = await get(); const hl2 = c.items.find(i => i.id === 'colander').places[0].highlight;
+  R.undo = hl2 && Math.abs(hl2.x - 11.2) < .2 ? 'PASS' : 'FAIL ' + JSON.stringify(hl2);
+  await step('3');
+  // 3. paste a list (owner's format)
+  d.getElementById('btn-import').click(); await sleep(200);
+  const ta = d.querySelector('dialog textarea');
+  ta.value = 'Kitchen\n- Sink Drawer (Upper)\n    - Colander\n    - Ladle\n- Pantry Shelf\n    - Rice\n    - Olive Oil\nBathroom\n- Mirror Cabinet\n    - Toothpaste';
+  ta.dispatchEvent(new w.Event('input')); R.importPreview = d.querySelector('dialog .hint').textContent;
+  [...d.querySelectorAll('dialog button')].find(b => b.textContent.includes('Add to the guide')).click();
+  await sleep(1800); c = await get();
+  const names = c.items.map(i => i.name);
+  R.importList = ['Ladle', 'Rice', 'Olive Oil', 'Toothpaste'].every(n => names.includes(n)) && names.filter(n => n === 'Colander').length === 1
+    && c.areas.some(a => a.name === 'Bathroom') && c.spots.some(s => s.name === 'Pantry Shelf' && s.areaId === 'kitchen') ? 'PASS' : 'FAIL ' + names.join(',');
+  await step('4');
+  // 4. add a photo to a spot (PNG made on a canvas) -> resized JPEG on disk
+  await step('4a-loading'); w = await load('#spot:sink-drawer-upper'); d = w.document; await step('4b-loaded'); w.alert = (m) => step('ALERT-' + m); w.addEventListener('error', (e) => step('ERR-' + e.message)); w.addEventListener('unhandledrejection', (e) => step('REJ-' + (e.reason && e.reason.message)));
+  const cv = document.createElement('canvas'); cv.width = 4000; cv.height = 3000; const x = cv.getContext('2d'); x.fillStyle = '#c33'; x.fillRect(0, 0, 4000, 3000);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')); await step('4c-blob-'+blob.size);
+  const input = [...d.querySelectorAll('input[type=file]')].pop();
+  const dt = new w.DataTransfer(); dt.items.add(new w.File([blob], 'big.png', { type: 'image/png' })); input.files = dt.files; input.dispatchEvent(new w.Event('change')); await step('4d-dispatched-'+input.files.length);
+  for (let k = 0; k < 8; k++) { await sleep(1000); await step('4e-wait-' + k + '-' + w.document.getElementById('save-state').textContent + '|' + w.document.getElementById('toast').textContent); }
+  c = await get();
+  const sp = c.spots.find(s => s.id === 'sink-drawer-upper'); const p2 = sp.photos[1];
+  const head = p2 && await fetch('/site/' + p2.src); const bytes = head && (await head.arrayBuffer()).byteLength;
+  R.photoUpload = p2 && p2.w === 1600 && p2.h === 1200 && /\.jpg$/.test(p2.src) && head.ok ? `PASS (${p2.src}, ${bytes} bytes)` : 'FAIL ' + JSON.stringify(sp.photos);
+  await step('5');
+  // 5. replace main photo -> highlights flagged needsCheck
+  const inputs = [...d.querySelectorAll('.photo-card input[type=file]')];
+  const dt2 = new w.DataTransfer(); dt2.items.add(new w.File([blob], 'new.png', { type: 'image/png' })); inputs[0].files = dt2.files; inputs[0].dispatchEvent(new w.Event('change'));
+  await sleep(3500); c = await get();
+  const flagged = c.items.filter(i => i.places.some(p => p.spotId === 'sink-drawer-upper' && p.needsCheck)).map(i => i.id);
+  R.replaceFlags = flagged.length === 4 ? 'PASS ' + flagged.join(',') : 'FAIL ' + flagged.join(',');
+  w = await load('#item:colander');
+  R.onionShown = w.document.querySelector('img.onion') ? 'PASS' : 'FAIL';
+  R.warnBanner = w.document.querySelector('.warnbox') ? 'PASS' : 'FAIL';
+} catch (e) { R.exception = String(e && e.stack || e); }
+// restore original content + remove test photos
+await fetch('/api/content', { method: 'POST', headers: H, body: JSON.stringify(original) });
+const orph = (await (await fetch('/api/orphans')).json()).files;
+await fetch('/api/orphans/delete', { method: 'POST', headers: H, body: JSON.stringify({ files: orph }) });
+R.cleanup = 'removed ' + orph.length + ' test photo(s)';
+out.textContent = 'RESULT ' + JSON.stringify(R, null, 1);
+await fetch('/__result/' + encodeURIComponent(JSON.stringify(R)));
+f.remove();
+</script>
